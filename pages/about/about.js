@@ -1,5 +1,5 @@
-// pages/about/about.js
 const app = getApp();
+const cacheService = require('../../services/cacheService');
 
 Page({
   data: {
@@ -52,21 +52,17 @@ Page({
     this.checkCacheStatus();
   },
 
-  // 检查缓存状态
   checkCacheStatus: function () {
-    const cachedWeather = wx.getStorageSync('weatherData');
-    const cachedTime = wx.getStorageSync('weatherCacheTime');
-    const cachedCity = wx.getStorageSync('selectedCity');
-
-    if (cachedWeather && cachedTime) {
-      const date = new Date(cachedTime);
+    if (cacheService.hasCache()) {
+      const cacheTime = cacheService.getCacheTime();
+      const date = new Date(cacheTime);
       const timeStr = `${date.getFullYear()}-${(date.getMonth() + 1).toString().padStart(2, '0')}-${date.getDate().toString().padStart(2, '0')} ${date.getHours().toString().padStart(2, '0')}:${date.getMinutes().toString().padStart(2, '0')}`;
-      
+
       this.setData({
         cacheInfo: {
           hasCache: true,
           cacheTime: timeStr,
-          cacheCity: cachedCity || '北京'
+          cacheCity: cacheService.getSelectedCity()
         }
       });
     } else {
@@ -76,7 +72,6 @@ Page({
     }
   },
 
-  // 清除缓存
   onClearCache: function () {
     wx.showModal({
       title: '确认清除',
@@ -84,9 +79,10 @@ Page({
       confirmColor: '#4A90D9',
       success: (res) => {
         if (res.confirm) {
-          app.clearCache();
-          wx.removeStorageSync('selectedCity');
-          
+          cacheService.clearAll();
+          app.globalData.weatherData = null;
+          app.globalData.isFromCache = false;
+
           this.setData({
             'cacheInfo.hasCache': false,
             'cacheInfo.cacheTime': '',
@@ -102,12 +98,10 @@ Page({
     });
   },
 
-  // 返回首页
   goBack: function () {
     wx.navigateBack();
   },
 
-  // 分享
   onShareAppMessage: function () {
     return {
       title: '天气预报 - 简洁美观的天气查询小程序',

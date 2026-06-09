@@ -1,0 +1,113 @@
+<!--pages/about/about.wxml-->
+<view class="about-container">
+  <!-- 应用信息头部 -->
+  <view class="app-header card">
+    <view class="app-logo">
+      <text class="logo-icon">🌤️</text>
+    </view>
+    <text class="app-name">{{appInfo.name}}</text>
+    <text class="app-version">版本 {{appInfo.version}}</text>
+    <text class="app-desc">{{appInfo.description}}</text>
+  </view>
+
+  <!-- 功能特性 -->
+  <view class="features-section card">
+    <view class="section-title">
+      <text>功能特性</text>
+    </view>
+    <view class="features-list">
+      <view class="feature-item" wx:for="{{appInfo.features}}" wx:key="title">
+        <text class="feature-icon">{{item.icon}}</text>
+        <view class="feature-content">
+          <text class="feature-title">{{item.title}}</text>
+          <text class="feature-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 缓存管理 -->
+  <view class="cache-section card">
+    <view class="section-title">
+      <text>数据缓存</text>
+    </view>
+    
+    <view class="cache-info" wx:if="{{cacheInfo.hasCache}}">
+      <view class="cache-item">
+        <text class="cache-label">缓存城市</text>
+        <text class="cache-value">{{cacheInfo.cacheCity}}</text>
+      </view>
+      <view class="cache-item">
+        <text class="cache-label">缓存时间</text>
+        <text class="cache-value">{{cacheInfo.cacheTime}}</text>
+      </view>
+    </view>
+    
+    <view class="no-cache" wx:else>
+      <text class="no-cache-text">暂无缓存数据</text>
+    </view>
+
+    <button class="clear-cache-btn" bindtap="onClearCache" wx:if="{{cacheInfo.hasCache}}">
+      <text class="btn-icon">🗑️</text>
+      <text>清除缓存</text>
+    </button>
+  </view>
+
+  <!-- 设计原则 -->
+  <view class="design-section card">
+    <view class="section-title">
+      <text>设计原则</text>
+    </view>
+    <view class="design-list">
+      <view class="design-item">
+        <text class="design-number">1</text>
+        <view class="design-content">
+          <text class="design-title">简约设计</text>
+          <text class="design-desc">简单化的页面设计元素，减少页面跳转次数</text>
+        </view>
+      </view>
+      <view class="design-item">
+        <text class="design-number">2</text>
+        <view class="design-content">
+          <text class="design-title">统一色彩</text>
+          <text class="design-desc">从图片到按钮，采用统一的蓝色主题</text>
+        </view>
+      </view>
+      <view class="design-item">
+        <text class="design-number">3</text>
+        <view class="design-content">
+          <text class="design-title">专注核心</text>
+          <text class="design-desc">功能设计遵守专一性，专注天气查询</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 开发信息 -->
+  <view class="dev-info card">
+    <view class="dev-item">
+      <text class="dev-label">项目类型</text>
+      <text class="dev-value">{{appInfo.developer}}</text>
+    </view>
+    <view class="dev-item">
+      <text class="dev-label">更新时间</text>
+      <text class="dev-value">{{appInfo.updateDate}}</text>
+    </view>
+    <view class="dev-item">
+      <text class="dev-label">技术栈</text>
+      <text class="dev-value">微信小程序原生开发</text>
+    </view>
+  </view>
+
+  <!-- 返回按钮 -->
+  <view class="back-section">
+    <button class="back-btn" bindtap="goBack">
+      <text>← 返回首页</text>
+    </button>
+  </view>
+
+  <!-- 版权信息 -->
+  <view class="copyright">
+    <text>© 2026 天气预报小程序</text>
+  </view>
+</view>
